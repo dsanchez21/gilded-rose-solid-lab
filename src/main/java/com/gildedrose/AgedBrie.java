@@ -2,6 +2,7 @@ package com.gildedrose;
 
 class AgedBrie extends ShelfItem {
     AgedBrie(Item item) { super(item); }
-    protected void updateQuality() { increaseQuality(hasPassedSellByDate() ? 2 : 1); 
-    }
+    @Override
+    protected void updateQuality() { super.increaseQuality(super.hasPassedSellByDate() ? 2 : 1); }
+    
 }

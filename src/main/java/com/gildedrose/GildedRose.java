@@ -1,15 +1,11 @@
 package com.gildedrose;
 
 class GildedRose {
+    
     private static final String AGED_BRIE = "Aged Brie";
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
     private static final String CONJURED = "Conjured";
-
-    private static final int MIN_QUALITY = 0;
-    private static final int MAX_QUALITY = 50;
-    private static final int BACKSTAGE_DOUBLE_INCREASE_DAYS = 10;
-    private static final int BACKSTAGE_TRIPLE_INCREASE_DAYS = 5;
 
     Item[] items;
 
@@ -35,31 +31,14 @@ class GildedRose {
         if (item.name.equals(AGED_BRIE)) {
             new AgedBrie(item).updateQuality();
         } else if (item.name.equals(BACKSTAGE_PASS)) {
-            updateBackstagePass(item);
+            new BackstagePass(item).updateQuality();
         } else if (item.name.startsWith(CONJURED)) {
-            decreaseQuality(item, hasPassedSellByDate(item) ? 4 : 2);
+            new ConjuredItem(item).updateQuality();
         } else {
-            decreaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
+            new NormalItem(item).updateQuality();
         }
     }
 
-    private void updateBackstagePass(Item item) {
-        if (hasPassedSellByDate(item)) {
-            item.quality = MIN_QUALITY;
-            return;
-        }
-        increaseQuality(item, backstagePassIncrease(item.sellIn));
-    }
-
-    private int backstagePassIncrease(int daysToConcert) {
-        if (daysToConcert <= BACKSTAGE_TRIPLE_INCREASE_DAYS) {
-            return 3;
-        }
-        if (daysToConcert <= BACKSTAGE_DOUBLE_INCREASE_DAYS) {
-            return 2;
-        }
-        return 1;
-    }
 
     private boolean isLegendary(Item item) {
         return item.name.equals(SULFURAS);

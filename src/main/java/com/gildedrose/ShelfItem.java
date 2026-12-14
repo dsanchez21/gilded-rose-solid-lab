@@ -1,6 +1,12 @@
 package com.gildedrose;
 
 abstract class ShelfItem{
+
+    protected int MIN_QUALITY = 0;
+    protected int MAX_QUALITY = 50;
+    protected int BACKSTAGE_DOUBLE_INCREASE_DAYS = 10;
+    protected int BACKSTAGE_TRIPLE_INCREASE_DAYS = 5;
+
     protected final Item item;
     ShelfItem(Item item){
         this.item = item;
@@ -11,15 +17,16 @@ abstract class ShelfItem{
     }
     protected abstract void updateQuality();
 
-    protected abstract boolean hasPassedSellByDate(Item item) {
-        return item.sellIn <= 0;
+    protected boolean hasPassedSellByDate()
+    {
+        return this.item.sellIn <= 0;
     }
 
-    protected abstract void increaseQuality(Item item, int amount) {
-        item.quality = Math.min(MAX_QUALITY, item.quality + amount);
+    protected void increaseQuality(int amount) {
+        this.item.quality = Math.min(MAX_QUALITY, this.item.quality + amount);
     }
 
-    protected abstract void decreaseQuality(Item item, int amount) {
-        item.quality = Math.max(MIN_QUALITY, item.quality - amount);
+    protected void decreaseQuality(int amount) {
+        this.item.quality = Math.max(MIN_QUALITY, this.item.quality - amount);
     }
 }
