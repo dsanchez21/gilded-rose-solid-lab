@@ -33,7 +33,7 @@ class GildedRose {
 
     private void updateItemQuality(Item item) {
         if (item.name.equals(AGED_BRIE)) {
-            increaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
+            new AgedBrie(item).updateQuality();
         } else if (item.name.equals(BACKSTAGE_PASS)) {
             updateBackstagePass(item);
         } else if (item.name.startsWith(CONJURED)) {
@@ -65,15 +65,4 @@ class GildedRose {
         return item.name.equals(SULFURAS);
     }
 
-    private boolean hasPassedSellByDate(Item item) {
-        return item.sellIn <= 0;
-    }
-
-    private void increaseQuality(Item item, int amount) {
-        item.quality = Math.min(MAX_QUALITY, item.quality + amount);
-    }
-
-    private void decreaseQuality(Item item, int amount) {
-        item.quality = Math.max(MIN_QUALITY, item.quality - amount);
-    }
 }
